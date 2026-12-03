@@ -1,39 +1,32 @@
-# PWA Program Jihad PJ Pemuda Persis GG Laksana
+PWA PROGRAM JIHAD PJ PEMUDA PERSIS GG LAKSANA — VERSI 2
 
-PWA ini adalah pembungkus (launcher) untuk aplikasi Google Apps Script yang sudah ada.
-Google Apps Script tetap menjadi backend dan sumber data. File GitHub Pages tidak menggantikan Code.gs atau Index.html Apps Script.
+CARA UPLOAD / UPDATE
+1. Ekstrak ZIP.
+2. Buka repository GitHub yang digunakan.
+3. Upload seluruh isi folder program-jihad-pwa ke ROOT repository (bukan folder bersarang).
+4. Jika diminta, pilih Replace files / Commit changes.
+5. Pastikan Settings > Pages menggunakan Deploy from a branch, branch main, folder /(root).
+6. Tunggu deployment selesai dan buka URL GitHub Pages melalui HTTPS.
 
-## Isi folder
-- `index.html` : tampilan PWA dan iframe ke Apps Script
-- `manifest.json` : nama, warna, ikon, dan pengaturan instalasi
-- `service-worker.js` : cache file statis PWA dan fallback saat offline
-- `icons/` : ikon aplikasi 192px dan 512px
+PENTING UNTUK INSTALASI
+- Chrome Android: buka URL GitHub Pages, lalu menu ⋮ > Install app atau Tambahkan ke layar utama.
+- Desktop Chrome/Edge: gunakan ikon Install di address bar atau menu browser.
+- iPhone: buka dengan Safari > Share > Add to Home Screen.
+- Tombol Install di halaman hanya tampil jika browser mendukung event instalasi otomatis. Jika tidak muncul, gunakan menu browser di atas.
+- Website harus benar-benar terbit di GitHub Pages. Bukan halaman repository atau preview file.
+- Pastikan file dapat dibuka:
+  /manifest.json
+  /service-worker.js
+  /icons/icon-192.png
+  /icons/icon-512.png
+- PWA memerlukan internet untuk mengambil data dari Google Apps Script.
+- Apps Script tetap menjadi backend. Jangan masukkan password atau rahasia ke repository publik.
 
-## Cara pasang di GitHub dari nol
-1. Masuk ke https://github.com dan login.
-2. Klik tombol **New repository**.
-3. Isi nama repository: `program-jihad-pwa`.
-4. Pilih **Public**, lalu klik **Create repository**.
-5. Di halaman repository, klik **Add file** > **Upload files**.
-6. Ekstrak ZIP ini di komputer. Buka folder `program-jihad-pwa`, lalu unggah semua ISI folder (index.html, manifest.json, service-worker.js, dan folder icons), bukan ZIP-nya.
-7. Klik **Commit changes**.
-8. Buka tab **Settings** repository.
-9. Pilih **Pages** di menu kiri.
-10. Pada **Build and deployment**, pilih **Deploy from a branch**.
-11. Branch pilih **main**, folder pilih **/(root)**, lalu klik **Save**.
-12. Tunggu proses publikasi. Alamat PWA biasanya:
-    `https://USERNAME.github.io/program-jihad-pwa/`
-    Ganti `USERNAME` dengan username GitHub milik Anda.
+JIKA IKON MASIH LAMA
+1. Update semua file dari ZIP ini, termasuk manifest.json, service-worker.js, dan kedua ikon.
+2. Buka website GitHub Pages di Chrome.
+3. Lakukan hard refresh (Ctrl+Shift+R di desktop).
+4. Jika sudah terpasang sebagai aplikasi, uninstall aplikasi lama lalu install ulang.
+5. Android dapat menyimpan ikon shortcut lama; hapus shortcut lama dari layar utama sebelum memasang ulang.
 
-## Cara install
-- Buka alamat GitHub Pages tersebut di Chrome Android.
-- Tunggu halaman selesai dibuka.
-- Gunakan menu Chrome (titik tiga) > **Install app** atau **Tambahkan ke layar utama**.
-- Di komputer, Chrome/Edge biasanya menampilkan ikon install di address bar atau menu browser.
-
-## Penting
-- Deployment Apps Script harus aktif dan dapat diakses oleh pengguna yang dituju. Jika Apps Script meminta login Google, pengguna harus login sesuai pengaturan akses deployment.
-- PWA ini membutuhkan internet untuk memuat data Apps Script. Service worker hanya menyimpan shell PWA, bukan data, login, atau halaman Google Apps Script.
-- Jangan menyimpan password, token, atau data rahasia di repository GitHub. GitHub Pages adalah situs publik.
-- Jika aplikasi Apps Script menolak tampil di dalam iframe, buka lewat tombol **Buka langsung**. Deployment Apps Script perlu mengizinkan embedding (pada proyek Anda sebelumnya menggunakan `XFrameOptionsMode.ALLOWALL`).
-- Jika URL deployment Apps Script berubah, ubah URL pada `src` iframe dan konstanta `APP_URL` di `index.html`.
+URL BACKEND APPS SCRIPT sudah diatur pada index.html.

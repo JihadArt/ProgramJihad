@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#064e3b">
+<meta name="description" content="Program Jihad PJ Pemuda Persis GG Laksana">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Program Jihad">
+<title>Program Jihad PJ Pemuda Persis GG Laksana</title>
+<style>
+:root{--green:#064e3b;--yellow:#facc15}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#f4f7f5}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{min-height:60px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;background:var(--green);color:#fff}
+.logo{width:44px;height:44px;object-fit:contain;border-radius:8px;flex:none;background:var(--green)}
+.brand{flex:1;min-width:0}
+.brand strong{display:block;font-size:13px;line-height:1.2}
+.brand small{display:block;font-size:10px;opacity:.85;margin-top:3px}
+button{border:1px solid #ffffff80;border-radius:9px;background:#ffffff14;color:white;padding:9px 10px;font-size:11px;font-weight:700;cursor:pointer}
+main{position:relative;flex:1;min-height:0}
+iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;background:#f4f7f5;color:var(--green);z-index:-1}
+#offline{display:none;padding:8px 12px;background:#fff0bd;color:#5c4700;font-size:12px}
+@media(max-width:420px){header{gap:7px}.logo{width:38px;height:38px}.brand strong{font-size:11px}button{padding:8px 7px;font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="./icon-192.png" alt="Logo JihadArt">
+<div class="brand"><strong>Program Jihad PJ</strong><small>Pemuda Persis GG Laksana</small></div>
+<button id="installBtn" type="button" aria-label="Install aplikasi">＋ Install App</button>
+<button id="directBtn" type="button">Buka langsung ↗</button>
+</header>
+<div id="offline">Koneksi internet tidak tersedia. Data Program Jihad membutuhkan internet.</div>
+<main>
+<div id="loading"><strong>Membuka Program Jihad…</strong><small>Mohon tunggu sebentar</small></div>
+<iframe id="appFrame" title="Program Jihad PJ Pemuda Persis GG Laksana"
+src="https://script.google.com/macros/s/AKfycbzlJzrRS-mfghZfeWZZDZ5IwOkq6O_u6oYKtNHPIOXEAnvA2_g6w2Qe6Up2MbPCT8eSQw/exec"
+allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</main>
+<script>
+const APP_URL="https://script.google.com/macros/s/AKfycbzlJzrRS-mfghZfeWZZDZ5IwOkq6O_u6oYKtNHPIOXEAnvA2_g6w2Qe6Up2MbPCT8eSQw/exec";
+const frame=document.getElementById("appFrame");
+frame.addEventListener("load",()=>{document.getElementById("loading").style.display="none"});
+document.getElementById("directBtn").addEventListener("click",()=>window.open(APP_URL,"_blank","noopener"));
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();deferredPrompt=event;
+ document.getElementById("installBtn").textContent="Install aplikasi";
+});
+document.getElementById("installBtn").addEventListener("click",async()=>{
+ if(deferredPrompt){
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  return;
+ }
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const isAndroid=/android/i.test(navigator.userAgent);
+ if(isIOS){
+  alert("Untuk memasang aplikasi di iPhone: buka halaman ini di Safari, tekan Bagikan, lalu pilih 'Add to Home Screen'.");
+ }else if(isAndroid){
+  alert("Chrome belum memberikan dialog instalasi otomatis untuk halaman ini. Coba menu Chrome ⋮ > 'Install app' atau 'Tambahkan ke layar utama'. Jika pilihan itu juga belum ada, berarti Chrome belum menganggap situs ini memenuhi syarat PWA; kita perlu memeriksa manifest, service worker, dan hasil deployment GitHub Pages.");
+ }else{
+  alert("Untuk memasang di komputer, gunakan ikon Install di address bar Chrome/Edge atau menu browser > Install page as app.");
+ }
+});
+function updateOnline(){document.getElementById("offline").style.display=navigator.onLine?"none":"block"}
+addEventListener("online",updateOnline);addEventListener("offline",updateOnline);updateOnline();
+if("serviceWorker" in navigator){
+ addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(err=>console.error("Service worker:",err)));
+}
+</script>
+</body>
+</html>

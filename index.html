@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#064e3b"><meta name="description" content="Program Jihad PJ Pemuda Persis GG Laksana">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json?v=2"><link rel="apple-touch-icon" href="./icons/icon-192.png?v=2">
+<title>Program Jihad PJ Pemuda Persis GG Laksana</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#f3f7f5;overflow:hidden}
+body{height:100dvh;display:flex;flex-direction:column}.top{min-height:56px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;background:#064e3b;color:white}
+.mark{width:35px;height:35px;border-radius:10px;background:#facc15;color:#064e3b;display:grid;place-items:center;font-weight:900}
+.brand{flex:1;min-width:0}.brand b{display:block;font-size:13px}.brand small{font-size:10px;opacity:.85}
+button{border:1px solid #ffffff66;background:#ffffff12;color:white;border-radius:8px;padding:8px;font-weight:bold;font-size:11px}
+main{flex:1;min-height:0;position:relative}iframe{width:100%;height:100%;border:0;background:white;display:block}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;color:#064e3b;background:#f3f7f5}
+#offline{display:none;background:#fff1c2;color:#604800;padding:8px 12px;font-size:12px}
+@media(max-width:420px){.brand b{font-size:11px}button{padding:7px}}
+</style></head>
+<body>
+<header class="top"><div class="mark">PJ</div><div class="brand"><b>Program Jihad PJ</b><small>Pemuda Persis GG Laksana</small></div>
+<button id="direct">Buka langsung ↗</button><button id="install" hidden>Install</button></header>
+<div id="offline">Koneksi internet tidak tersedia. Data aplikasi memerlukan internet.</div>
+<main><div id="loading">Membuka aplikasi…<small>Mohon tunggu</small></div>
+<iframe id="app" title="Program Jihad PJ Pemuda Persis GG Laksana"
+src="https://script.google.com/macros/s/AKfycbzlJzrRS-mfghZfeWZZDZ5IwOkq6O_u6oYKtNHPIOXEAnvA2_g6w2Qe6Up2MbPCT8eSQw/exec"
+allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
+<script>
+const APP_URL="https://script.google.com/macros/s/AKfycbzlJzrRS-mfghZfeWZZDZ5IwOkq6O_u6oYKtNHPIOXEAnvA2_g6w2Qe6Up2MbPCT8eSQw/exec";
+document.getElementById("app").addEventListener("load",()=>document.getElementById("loading").style.display="none");
+document.getElementById("direct").onclick=()=>window.open(APP_URL,"_blank","noopener");
+let promptEvent;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); promptEvent=e;
+  document.getElementById("install").hidden=false;
+});
+window.addEventListener("appinstalled",()=>{
+  document.getElementById("install").hidden=true;
+});
+document.getElementById("install").onclick=async()=>{
+  if(promptEvent){
+    promptEvent.prompt(); await promptEvent.userChoice; promptEvent=null;
+    document.getElementById("install").hidden=true;
+  } else {
+    alert("Jika tombol instalasi otomatis tidak tersedia, buka menu Chrome (⋮), lalu pilih 'Install app' atau 'Tambahkan ke layar utama'. Di iPhone: Safari > Bagikan > Add to Home Screen.");
+  }
+};
+function net(){document.getElementById("offline").style.display=navigator.onLine?"none":"block"}
+addEventListener("online",net);addEventListener("offline",net);net();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+</script></body></html>
